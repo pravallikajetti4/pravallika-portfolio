@@ -1,0 +1,1011 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pravallika Jetti | Portfolio</title>
+
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #080d1b;
+    --card: #111a30;
+    --blue: #5ba5ff;
+    --purple: #a78bfa;
+    --white: #f4f7ff;
+    --muted: #a2aec5;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+section {
+    padding: 100px 9%;
+    scroll-margin-top: 75px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 50px;
+}
+
+.section-title span {
+    color: var(--blue);
+}
+
+.subtitle {
+    color: var(--muted);
+    text-align: center;
+    margin-top: -35px;
+    margin-bottom: 45px;
+    font-size: 14px;
+}
+
+/* NAVBAR */
+
+header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,13,27,.93);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #25314b;
+}
+
+.navbar {
+    max-width: 1250px;
+    margin: auto;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--blue);
+}
+
+.logo span {
+    color: white;
+}
+
+nav {
+    display: flex;
+    gap: 23px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #c5cee0;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+/* HOME */
+
+.home {
+    min-height: 90vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    background:
+      radial-gradient(circle at 75% 40%, #25245a55, transparent 35%),
+      radial-gradient(circle at 10% 80%, #124e8b22, transparent 30%);
+}
+
+.home-content {
+    max-width: 620px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 10px 17px;
+    border: 1px solid #416db5;
+    border-radius: 30px;
+    color: var(--blue);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.home h1 {
+    font-size: clamp(40px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.home h1 span {
+    background: linear-gradient(90deg,#60a5fa,#c4b5fd);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.home h2 {
+    font-size: 23px;
+    color: #b6c4df;
+    margin-bottom: 22px;
+}
+
+.home p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.primary {
+    background: linear-gradient(90deg,#2563eb,#7c3aed);
+    color: white;
+}
+
+.secondary {
+    border: 1px solid #53678d;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px #2563eb55;
+}
+/* PROFILE PHOTO 3D STYLE */
+
+.profile-3d {
+    width: 270px;
+    height: 320px;
+    position: relative;
+    z-index: 2;
+    border-radius: 25px;
+    padding: 7px;
+
+    background: linear-gradient(
+        135deg,
+        #60a5fa,
+        #a78bfa,
+        #2563eb
+    );
+
+    box-shadow:
+        0 0 25px #2563eb88,
+        0 0 60px #7c3aed44;
+
+    animation: photoFloat 4s ease-in-out infinite;
+}
+
+.profile-3d img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 20px;
+    display: block;
+}
+
+@keyframes photoFloat {
+    0%, 100% {
+        transform: translateY(0) rotateY(-5deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotateY(5deg);
+    }
+}
+
+/* CSS 3D MODEL */
+
+.model-area {
+    width: 360px;
+    height: 360px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 900px;
+    flex-shrink: 0;
+}
+
+.scene {
+    width: 210px;
+    height: 210px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: float 5s ease-in-out infinite;
+}
+
+.cube {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    left: 25px;
+    top: 25px;
+    transform-style: preserve-3d;
+    animation: rotate 12s linear infinite;
+}
+
+.face {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    background: linear-gradient(135deg,#2563ebaa,#8b5cf6aa);
+    border: 2px solid #8bc5ff;
+    box-shadow: inset 0 0 35px #60a5fa55,
+                0 0 25px #2563eb55;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 800;
+    color: white;
+    backdrop-filter: blur(8px);
+}
+
+.front { transform: translateZ(80px); }
+.back { transform: rotateY(180deg) translateZ(80px); }
+.right { transform: rotateY(90deg) translateZ(80px); }
+.left { transform: rotateY(-90deg) translateZ(80px); }
+.top { transform: rotateX(90deg) translateZ(80px); }
+.bottom { transform: rotateX(-90deg) translateZ(80px); }
+
+.orbit {
+    position: absolute;
+    width: 320px;
+    height: 130px;
+    border: 2px solid #60a5fa99;
+    border-radius: 50%;
+    transform: rotate(-30deg) rotateX(65deg);
+    animation: orbit 8s linear infinite;
+}
+
+.orbit.two {
+    transform: rotate(60deg) rotateX(65deg);
+    border-color: #a78bfa88;
+    animation-direction: reverse;
+}
+
+@keyframes rotate {
+    from { transform: rotateX(0deg) rotateY(0deg); }
+    to { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes orbit {
+    from { rotate: 0deg; }
+    to { rotate: 360deg; }
+}
+
+/* ABOUT */
+
+.about {
+    background: #0d1528;
+}
+
+.about-card {
+    max-width: 900px;
+    margin: auto;
+    padding: 40px;
+    background: var(--card);
+    border: 1px solid #263b60;
+    border-radius: 18px;
+    line-height: 2;
+    color: var(--muted);
+    box-shadow: 0 15px 40px #0003;
+}
+
+.about-card strong {
+    color: var(--blue);
+}
+
+/* EDUCATION */
+
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 22px;
+}
+
+.edu-card {
+    background: var(--card);
+    padding: 28px;
+    border: 1px solid #263b60;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.edu-card:hover,
+.project-card:hover,
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--blue);
+    box-shadow: 0 10px 30px #2563eb22;
+}
+
+.edu-card .number {
+    color: var(--blue);
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.edu-card h3 {
+    margin-bottom: 12px;
+}
+
+.edu-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* SKILLS */
+
+.skills {
+    background: #0d1528;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap: 18px;
+}
+
+.skill-card {
+    background: var(--card);
+    border: 1px solid #263b60;
+    padding: 25px 10px;
+    border-radius: 13px;
+    text-align: center;
+    transition: .3s;
+}
+
+.skill-card h3 {
+    font-size: 15px;
+    margin-bottom: 9px;
+    color: #dbeafe;
+}
+
+.skill-card p {
+    color: var(--blue);
+    font-size: 12px;
+}
+
+/* PROJECTS */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(270px,1fr));
+    gap: 25px;
+}
+
+.project-card {
+    background: linear-gradient(145deg,#151f38,#0e172b);
+    padding: 28px;
+    border: 1px solid #293e64;
+    border-radius: 16px;
+    transition: .3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.project-card h3 {
+    font-size: 19px;
+    margin-bottom: 15px;
+    color: #dceaff;
+}
+
+.project-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+    flex-grow: 1;
+}
+
+.project-card .tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.tech span {
+    background: #20385f;
+    color: #93c5fd;
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.project-link {
+    color: var(--blue);
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* INTERNSHIP */
+
+.internship {
+    background: #0d1528;
+}
+
+.internship-card {
+    max-width: 800px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 16px;
+    background: var(--card);
+    border: 1px solid #263b60;
+    line-height: 2;
+}
+
+.internship-card p {
+    color: var(--muted);
+}
+
+/* CONTACT */
+
+.contact-card {
+    max-width: 750px;
+    margin: auto;
+    padding: 40px;
+    background: var(--card);
+    border: 1px solid #263b60;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.contact-card p {
+    margin: 20px 0;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.contact-card a {
+    color: var(--blue);
+}
+
+/* FOOTER */
+
+footer {
+    background: #050914;
+    padding: 30px 10px;
+    text-align: center;
+    border-top: 1px solid #263b60;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .home {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .model-area {
+        width: 300px;
+        height: 300px;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .navbar {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 13px;
+    }
+}
+
+@media(max-width: 500px) {
+    section {
+        padding: 70px 6%;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+
+    .about-card,
+    .contact-card {
+        padding: 24px;
+    }
+
+    .model-area {
+        transform: scale(.8);
+        margin: -20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<div class="navbar">
+
+    <div class="logo">P<span>ravallika.</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#internship">Experience</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</div>
+</header>
+
+<!-- HOME SECTION -->
+
+<section class="home" id="home">
+
+<div class="container home" style="padding:0;">
+
+<div class="home-content">
+
+    <div class="tag">WELCOME TO MY PORTFOLIO</div>
+
+    <h1>Hi, I'm <span>Pravallika Jetti</span></h1>
+
+    <h2> Artificial Intelligence & Data Science Student</h2>
+
+    <p>
+        I am a B.Tech Artificial Intelligence and
+        Data Science student at MIC College of Technologies.
+
+        I am passionate about Data Analytics,
+        Artificial Intelligence, problem solving
+        and technology.
+
+        I love transforming raw data into meaningful
+        insights and building real-world projects.
+    </p>
+
+    <div class="buttons">
+        <a href="#projects" class="btn primary">
+            Explore Projects
+        </a>
+
+        <a href="#contact" class="btn secondary">
+            Contact Me
+        </a>
+    </div>
+
+</div>
+
+<!-- PROFILE PHOTO WITH 3D EFFECT -->
+
+<div class="model-area">
+
+    <div class="orbit"></div>
+    <div class="orbit two"></div>
+
+    <div class="profile-3d">
+        <img src="photo.jpg" alt="Pravallika Jetti">
+    </div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+<div class="container">
+
+<h2 class="section-title">About <span>Me</span></h2>
+
+<div class="about-card">
+
+    Hello! I am <strong>Pravallika Jetti</strong>,
+    a B.Tech student specializing in
+    <strong>Artificial Intelligence and Data Science</strong>.
+
+    <br><br>
+
+    I have an interest in data analytics,
+    data visualization, database management
+    and artificial intelligence.
+
+    <br><br>
+
+    My technical learning includes Python,
+    SQL, Microsoft Excel, Power BI and Tableau.
+
+    <br><br>
+
+    My strengths are learning new technologies,
+    teamwork, adaptability and time management.
+
+    <br><br>
+
+    My career goal is to become a skilled
+    <strong>Data Analyst</strong> and contribute
+    to a professional IT organization.
+
+</div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+<div class="container">
+
+<h2 class="section-title">My <span>Education</span></h2>
+
+<div class="education-grid">
+
+    <div class="edu-card">
+        <div class="number">01</div>
+        <h3>B.Tech</h3>
+        <p>
+            Branch: Artificial Intelligence and Data Science<br>
+            College: DVR & Dr.HS MIC College of Technology<br>
+            Year: 2024-2027
+        </p>
+    </div>
+
+    <div class="edu-card">
+        <div class="number">02</div>
+        <h3>Diploma</h3>
+        <p>
+            College: Sree Vahini Institute of Science and Technology<br>
+            Group: CME<br>
+            Year: 2021-2024
+        </p>
+    </div>
+
+    <div class="edu-card">
+        <div class="number">03</div>
+        <h3>SSC / 10th</h3>
+        <p>
+            School: SASR ZP High School<br>
+            Board: SSC <br>
+            Year: 2021
+        </p>
+    </div>
+
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section class="skills" id="skills">
+
+<div class="container">
+
+<h2 class="section-title">Technical <span>Skills</span></h2>
+
+<p class="subtitle">
+    Technologies and tools I am learning and working with
+</p>
+
+<div class="skills-grid">
+
+    <div class="skill-card">
+        <h3>Python</h3>
+        <p>Programming</p>
+    </div>
+
+    <div class="skill-card">
+        <h3>SQL</h3>
+        <p>Database</p>
+    </div>
+
+    <div class="skill-card">
+        <h3>MS Excel</h3>
+        <p>Data Analysis</p>
+    </div>
+
+    <div class="skill-card">
+        <h3>Power BI</h3>
+        <p>Visualization</p>
+    </div>
+
+    <div class="skill-card">
+        <h3>Tableau</h3>
+        <p>Dashboard</p>
+    </div>
+
+    <div class="skill-card">
+        <h3>HTML</h3>
+        <p>Web Development</p>
+    </div>
+
+    <div class="skill-card">
+        <h3>CSS</h3>
+        <p>Web Design</p>
+    </div>
+
+    <div class="skill-card">
+        <h3>Data Analytics</h3>
+        <p>Data Insights</p>
+    </div>
+
+
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<div class="container">
+
+<h2 class="section-title">My <span>Projects</span></h2>
+
+<p class="subtitle">
+    Practical projects demonstrating my technical skills
+</p>
+
+<div class="project-grid">
+
+    <!-- IPL PROJECT -->
+
+    <div class="project-card">
+
+        <div class="project-icon">🏏</div>
+
+        <h3>IPL Cricket Analytical Dashboard</h3>
+
+        <p>
+            An analytical dashboard that explores
+            IPL cricket data, team performance,
+            player statistics, match results and
+            performance insights using interactive
+            visualizations.
+        </p>
+
+        <div class="tech">
+            <span>Power BI</span>
+            <span>Excel</span>
+            <span>Data Analytics</span>
+        </div>
+
+    </div>
+
+    <!-- RETAIL SALES -->
+
+    <div class="project-card">
+
+        <div class="project-icon">📊</div>
+
+        <h3>Retail Sales Analysis</h3>
+
+        <p>
+            A data analytics project to analyze
+            sales revenue, product performance,
+            customer purchasing patterns and
+            monthly sales trends to support
+            business decisions.
+        </p>
+
+        <div class="tech">
+            <span>SQL</span>
+            <span>Excel</span>
+            <span>Power BI</span>
+        </div>
+
+    </div>
+
+    <!-- LIBRARY PROJECT -->
+
+    <div class="project-card">
+
+        <div class="project-icon">📚</div>
+
+        <h3>Library Management and Analytical System</h3>
+
+        <p>
+            A web-based library management system
+            to manage books, students, book issue
+            and return, due dates and fines.
+
+            Includes an analytical dashboard for
+            book availability, borrowing trends,
+            popular books and usage reports.
+        </p>
+
+        <div class="tech">
+            <span>Python</span>
+            <span>Flask</span>
+            <span>SQLite</span>
+            <span>Pandas</span>
+            <span>Plotly</span>
+        </div>
+
+
+    </div>
+
+</div>
+</div>
+</section>
+
+<!-- INTERNSHIP -->
+
+<section class="internship" id="internship">
+
+<div class="container">
+
+<h2 class="section-title">
+    Internship & <span>Certifications</span>
+</h2>
+
+<div class="internship-card">
+
+    <h3>APSSDC Data Analytics using Power BI</h3>
+
+    <p>
+        Project: IPL Cricket Analytical Dashboard
+    </p>
+
+    <p>
+        Focus: Data cleaning, data modeling,
+        Power BI visualizations and analytical reporting.
+    </p>
+
+    <br>
+
+    <p>
+        Add your other verified internship experiences,
+        training programs and certifications here.
+    </p>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="container">
+
+<h2 class="section-title">Contact <span>Me</span></h2>
+
+<div class="contact-card">
+
+    <h3>Let's Connect!</h3>
+
+    <p>
+        <strong>Full Name:</strong>
+        Pravallika Jetti
+    </p>
+
+    <!-- Replace with actual details -->
+
+    <p>
+        <strong>Email:</strong>
+        <a href="jettipandu10@gmail.com">
+        jettipandu10@gmail.com
+        </a>
+    </p>
+
+    <p>
+        <strong>Mobile:</strong>
+        <a href="tel:+918106416181">
+        +91 8106416181
+        </a>
+    </p>
+
+    <p>
+        <strong>LinkedIn:</strong>
+        <a href="https://www.linkedin.com/in/pravallika-jetti-3a9710298 "
+           target="_blank">
+           My LinkedIn Profile
+        </a>
+    </p>
+
+    <p>
+        <strong>GitHub:</strong>
+        <a href="https://github.com/pravallikajetti4"
+           target="_blank">
+           My GitHub Profile
+        </a>
+    </p>
+
+    <div class="buttons" style="justify-content:center;">
+
+        <a href="mailto:jettipandu10@gmail.com"
+           class="btn primary">
+           Send Email
+        </a>
+
+        <!-- Add resume.pdf in the same folder -->
+        <a href=""c:\Users\PRAVALLIKA\Downloads\PRAVALLIKA RESUME.pdf"" download
+           class="btn secondary">
+           Download Resume
+        </a>
+
+    </div>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>Designed & Developed by Pravallika Jetti</p>
+
+    <p>© 2026 Pravallika Jetti | All Rights Reserved</p>
+
+</footer>
+
+</body>
+</html>
